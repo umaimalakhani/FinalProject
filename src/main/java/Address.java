@@ -8,4 +8,34 @@ public class Address {
     public enum Province {
         AB, BC, PE, MB, NB, NS, ON, QC, SK, NL
     }
+
+    /**
+     * Checks if a postal code is valid or not
+     * @param postalCode the postal code
+     * @return true if the code follows the format CDCDCD and false otherwise
+     */
+    static boolean isPostalCodeValid(String postalCode) {
+        if (postalCode == null || postalCode.length() != 6) {
+            return false;
+        }
+
+        for (int i = 0; i < postalCode.length(); i++) {
+
+            char c = postalCode.charAt(i);
+
+            if (i % 2 == 0) {
+                if (!Character.isLetter(c)) {
+                    return false;
+                }
+            } else {
+                if (!Character.isDigit(c)) {
+                    return false;
+
+                }
+            }
+        }
+
+        return true;
+    }
+
 }
