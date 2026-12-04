@@ -1,3 +1,12 @@
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+@ToString
+@EqualsAndHashCode
+@Getter
+@Setter
 public class Address {
     private int streetNo;
     private String street;
@@ -20,7 +29,6 @@ public class Address {
         }
 
         for (int i = 0; i < postalCode.length(); i++) {
-
             char c = postalCode.charAt(i);
 
             if (i % 2 == 0) {
@@ -30,7 +38,6 @@ public class Address {
             } else {
                 if (!Character.isDigit(c)) {
                     return false;
-
                 }
             }
         }
@@ -51,7 +58,6 @@ public class Address {
             this.city = null;
             this.province = null;
             this.postalCode = null;
-
         }
     }
 }
