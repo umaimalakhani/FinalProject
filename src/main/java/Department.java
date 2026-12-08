@@ -1,7 +1,14 @@
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.ToString;
+
+@Getter
+@ToString
+@EqualsAndHashCode
 public class Department {
     private String departmentId;
     private String departmentName;
-    static int nextId;
+    @Getter static int nextId = 1;
 
     /**
      * checks if a department name is valid or not
@@ -35,4 +42,9 @@ public class Department {
         }
     }
 
+    public void setDepartmentName(String departmentName) {
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentName = departmentName;
+        }
+    }
 }
