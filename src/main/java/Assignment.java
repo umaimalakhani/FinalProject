@@ -48,4 +48,25 @@ public class Assignment {
 
         return sum / count;
     }
+
+    /**
+     * Generates random scores for all students in the assignment.
+     */
+    public void generateRandomScore() {
+        Random rand = new Random();
+
+        for (int i = 0; i < scores.size(); i++) {
+            int num = rand.nextInt(0, 11);
+
+            int score = switch (num) {
+                case 0 -> rand.nextInt(0, 60);
+                case 1, 2 -> rand.nextInt(60, 70);
+                case 3, 4 -> rand.nextInt(70, 80);
+                case 5, 6, 7, 8 -> rand.nextInt(80, 90);
+                default -> rand.nextInt(90, 101);
+            };
+
+            scores.set(i, score);
+        }
+    }
 }
