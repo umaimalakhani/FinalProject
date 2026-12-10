@@ -1,3 +1,5 @@
+import util.Util;
+
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -8,7 +10,7 @@ import lombok.ToString;
 public class Department {
     private String departmentId;
     private String departmentName;
-    @Getter static int nextId = 1;
+    @Getter private static int nextId = 1;
 
     /**
      * checks if a department name is valid or not
@@ -33,7 +35,7 @@ public class Department {
 
     public Department(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
-            this.departmentName = departmentName;
+            this.departmentName = Util.toTitleCase(departmentName);
             this.departmentId = String.format("D%02d", nextId);
             nextId++;
         } else {
@@ -44,7 +46,7 @@ public class Department {
 
     public void setDepartmentName(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
-            this.departmentName = departmentName;
+            this.departmentName = Util.toTitleCase(departmentName);
         }
     }
 }
