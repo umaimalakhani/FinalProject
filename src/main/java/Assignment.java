@@ -26,4 +26,26 @@ public class Assignment {
         this.weight = weight;
         this.scores = new ArrayList<>();
     }
+
+    /**
+     * Calculates the average score of the assignment.
+     * @return the average score of the assignment
+     */
+    public double calcAssignmentAvg() {
+        double sum = 0;
+        int count = 0;
+
+        for (Integer score : scores) {
+            if (score != null) {
+                sum += score;
+                count++;
+            }
+        }
+
+        if (count == 0) {
+            return 0;
+        }
+
+        return sum / count;
+    }
 }
