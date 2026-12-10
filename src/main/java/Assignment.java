@@ -69,4 +69,10 @@ public class Assignment {
             scores.set(i, score);
         }
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s, %s, %.2f%%",
+                assignmentId, assignmentName, weight);
+    }
 }
