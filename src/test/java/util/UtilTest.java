@@ -1,3 +1,5 @@
+package util;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -29,8 +31,8 @@ class UtilTest {
 
     @Test
     void testToTitleCase_singleWord() {
-        String result = Util.toTitleCase("math");
-        String expected = "Mathe";
+        String result = Util.toTitleCase("mathematics");
+        String expected = "Mathematics";
 
         Assertions.assertEquals(expected, result);
     }
