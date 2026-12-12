@@ -1,5 +1,6 @@
 import lombok.Getter;
 import lombok.Setter;
+import lombok.EqualsAndHashCode;
 import util.Util;
 
 import java.util.ArrayList;
@@ -7,6 +8,7 @@ import java.util.List;
 
 @Getter
 @Setter
+@EqualsAndHashCode
 public class Student {
     private String studentId;
     private String studentName;
@@ -19,7 +21,7 @@ public class Student {
         MALE, FEMALE
     }
 
-    private static int nextId = 1;
+    @Getter private static int nextId = 1;
 
     public Student(String studentName, Gender gender, Address address, Department department) {
         this.studentId = String.format("S%06d", nextId);
@@ -34,5 +36,13 @@ public class Student {
 
     public void setStudentName(String studentName) {
         this.studentName = Util.toTitleCase(studentName);
+    }
+
+    /**
+     * Converts a student to a simplified string.
+     * @return the student ID, name and department name
+     */
+    public String toSimplifiedString() {
+        return String.format("%s, %s, %s", studentId, studentName, department.getDepartmentName());
     }
 }
