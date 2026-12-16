@@ -36,4 +36,18 @@ public class Course {
     public void setCourseName(String courseName) {
         this.courseName = Util.toTitleCase(courseName);
     }
+
+    /**
+     * Checks if the total assignment weight equals 100.
+     * @return true if the total weight is 100
+     */
+    public boolean isAssignmentWeightValid() {
+        double total = 0;
+
+        for (Assignment assignment : assignments) {
+            total += assignment.getWeight();
+        }
+
+        return total == 100;
+    }
 }
