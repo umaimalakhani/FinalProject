@@ -65,4 +65,32 @@ public class Student {
 
         return false;
     }
+
+    /**
+     * Drops a registered course.
+     * @param course the course to drop
+     * @return true if the course is dropped
+     */
+    public boolean dropCourse(Course course) {
+        for (int i = 0; i < registeredCourses.size(); i++) {
+            if (registeredCourses.get(i).getCourseId().equals(course.getCourseId())) {
+
+                for (int j = 0; j < course.getRegisteredStudents().size(); j++) {
+                    if (course.getRegisteredStudents().get(j).getStudentId().equals(studentId)) {
+                        course.getRegisteredStudents().remove(j);
+
+                        for (Assignment assignment : course.getAssignments()) {
+                            assignment.getScores().remove(j);
+                        }
+
+                        course.getFinalScores().remove(j);
+                        break;
+                    }
+                }
+                registeredCourses.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
 }
