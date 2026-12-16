@@ -89,4 +89,28 @@ public class Course {
         finalScores.add(null);
         return true;
     }
+
+    /**
+     * Calculates the weighted average of each student.
+     * @return an array of student weighted averages
+     */
+    public int[] calcStudentsAverage() {
+        int[] averages = new int[registeredStudents.size()];
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            double total = 0;
+
+            for (Assignment assignment : assignments) {
+                Integer score = assignment.getScores().get(i);
+
+                if (score != null) {
+                    total += score * assignment.getWeight() / 100;
+                }
+            }
+
+            averages[i] = (int) total;
+        }
+
+        return averages;
+    }
 }
