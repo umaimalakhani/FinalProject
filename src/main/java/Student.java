@@ -93,4 +93,19 @@ public class Student {
         }
         return false;
     }
+
+    @Override
+    public String toString() {
+        String result = String.format(
+                "Student ID: %s\n" + "Student Name: %s\n" + "Gender: %s\n" + "Address: %s\n" + "Department: %s\n",
+                studentId, studentName, gender, address, department);
+
+        result += "Registered Courses:\n";
+
+        for (Course course : registeredCourses) {
+            result += String.format("%s, %s, %s\n", course.getCourseId(), course.getCourseName(),
+                    course.getDepartment().getDepartmentName());
+        }
+        return result;
+    }
 }

@@ -161,4 +161,34 @@ public class Course {
 
         System.out.println();
     }
+
+    public String toSimplifiedString() {
+        return String.format("%s, %s, %.1f, %s",
+                courseId, courseName, credits,
+                department.getDepartmentName());
+    }
+
+    @Override
+    public String toString() {
+        String result = String.format(
+                "Course ID: %s\n" + "Course Name: %s\n" + "Credits: %.1f\n" + "Department: %s\n",
+                courseId, courseName, credits, department.getDepartmentName());
+
+        result += "Assignments:\n";
+
+        for (Assignment assignment : assignments) {
+            result += assignment.toString() + "\n";
+        }
+
+        result += "Registered Students:\n";
+
+        for (Student student : registeredStudents) {
+            result += student.toSimplifiedString() + "\n";
+        }
+
+        result += "Assignment weight valid: "
+                + isAssignmentWeightValid();
+
+        return result;
+    }
 }
