@@ -45,4 +45,24 @@ public class Student {
     public String toSimplifiedString() {
         return String.format("%s, %s, %s", studentId, studentName, department.getDepartmentName());
     }
+
+    /**
+     * Registers a course for the student.
+     * @param course the course to register
+     * @return true if registration succeeds
+     */
+    public boolean registerCourse(Course course) {
+        for (Course c : registeredCourses) {
+            if (c.getCourseId().equals(course.getCourseId())) {
+                return false;
+            }
+        }
+
+        if (course.registerStudent(this)) {
+            registeredCourses.add(course);
+            return true;
+        }
+
+        return false;
+    }
 }

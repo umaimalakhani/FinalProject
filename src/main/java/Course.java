@@ -68,4 +68,25 @@ public class Course {
 
         return true;
     }
+
+    /**
+     * Registers a student in the course.
+     * @param student the student to register
+     * @return true if registration succeeds
+     */
+    public boolean registerStudent(Student student) {
+        for (Student s : registeredStudents) {
+            if (s.getStudentId().equals(student.getStudentId())) {
+                return false;
+            }
+        }
+        registeredStudents.add(student);
+
+        for (Assignment assignment : assignments) {
+            assignment.getScores().add(null);
+        }
+
+        finalScores.add(null);
+        return true;
+    }
 }
