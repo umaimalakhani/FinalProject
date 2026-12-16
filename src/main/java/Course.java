@@ -128,4 +128,37 @@ public class Course {
             finalScores.set(i, averages[i]);
         }
     }
+
+    /**
+     * Displays the course scores in a table.
+     */
+    public void displayScores() {
+        System.out.println("Course: " + courseName + "(" + courseId + ")");
+
+        System.out.printf("%25s", "");
+
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15s", assignment.getAssignmentName());
+        }
+
+        System.out.printf("%15s%n", "Final Score");
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            System.out.printf("%25s", registeredStudents.get(i).getStudentName());
+
+            for (Assignment assignment : assignments) {
+                System.out.printf("%15s", assignment.getScores().get(i));
+            }
+
+            System.out.printf("%15s%n", finalScores.get(i));
+        }
+
+        System.out.printf("%25s", "Average");
+
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15.0f", assignment.calcAssignmentAvg());
+        }
+
+        System.out.println();
+    }
 }
