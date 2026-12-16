@@ -1,2 +1,39 @@
+import lombok.Getter;
+import lombok.Setter;
+import lombok.EqualsAndHashCode;
+import util.Util;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Getter
+@Setter
+@EqualsAndHashCode
 public class Course {
+    private String courseId;
+    private String courseName;
+    private double credits;
+    private Department department;
+    private List<Assignment> assignments;
+    private List<Student> registeredStudents;
+    private List<Integer> finalScores;
+
+    @Getter
+    private static int nextId = 1;
+
+    public Course(String courseName, double credits, Department department) {
+        this.courseId = String.format("C-%s-%02d", department.getDepartmentId(), nextId);
+        nextId++;
+
+        this.courseName = Util.toTitleCase(courseName);
+        this.credits = credits;
+        this.department = department;
+        this.assignments = new ArrayList<>();
+        this.registeredStudents = new ArrayList<>();
+        this.finalScores = new ArrayList<>();
+    }
+
+    public void setCourseName(String courseName) {
+        this.courseName = Util.toTitleCase(courseName);
+    }
 }
