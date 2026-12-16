@@ -50,4 +50,22 @@ public class Course {
 
         return total == 100;
     }
+
+    /**
+     * Adds a new assignment to the course.
+     * @param assignmentName the assignment name
+     * @param weight the assignment weight
+     * @return true
+     */
+    public boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment(assignmentName, weight);
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            assignment.getScores().add(null);
+        }
+
+        assignments.add(assignment);
+
+        return true;
+    }
 }
